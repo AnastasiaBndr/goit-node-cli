@@ -16,7 +16,7 @@ async function listContacts() {
 async function getContactById(contactId) {
   const contacts = await listContacts();
   if (contacts.length == 0) return null;
-  for (let contact in contacts) {
+  for (let contact of contacts) {
     if (contact.id == contactId) {
       return contact;
     }
@@ -29,6 +29,7 @@ async function removeContact(contactId) {
   if (contacts.length == 0) return null;
   for (let i = 0; i < contacts.length; i++) {
     if (contacts[i].id == contactId) {
+      let deleted=contacts[i]
       contacts.splice(i, 1);
 
       try {
@@ -37,7 +38,8 @@ async function removeContact(contactId) {
         console.log(error);
         return null;
       }
-      return contacts[i];
+      console.log("returnning contact")
+      return deleted;
     }
   }
   return null;
