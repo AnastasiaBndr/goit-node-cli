@@ -1,7 +1,7 @@
 import path from "path";
 import fsPromises from "fs/promises";
 
-const contactsPath = path.join(process.cwd(), "src", "db", "contacts.json");
+const contactsPath = path.join(process.cwd(), "db", "contacts.json");
 
 async function listContacts() {
   try {
