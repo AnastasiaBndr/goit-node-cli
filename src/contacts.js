@@ -1,7 +1,7 @@
 import path from "path";
 import fsPromises from "fs/promises";
 
-let contactsPath = path.resolve("./src/db/contacts.json");
+const contactsPath = path.join(process.cwd(), "src", "db", "contacts.json");
 
 async function listContacts() {
   try {
@@ -38,7 +38,6 @@ async function removeContact(contactId) {
         console.log(error);
         return null;
       }
-      console.log("returnning contact")
       return deleted;
     }
   }
@@ -47,7 +46,6 @@ async function removeContact(contactId) {
 
 async function addContact(name, email, phone) {
   const contacts = await listContacts();
-  if (contacts.length == 0) return null;
   const newContact = {
     id: Date.now().toString(36) + Math.random().toString(36),
     name,
